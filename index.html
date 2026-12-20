@@ -1124,11 +1124,12 @@ const STOPWORDS = new Set([
   'ensure','support','using','within','through','other','where','which','more','also','well','both','such'
 ]);
 
-const APPS_SCRIPT_CODE = `// SanctuaryApply v3.0 — 100% Free 24/7 Autopilot Bridge (Google Apps Script)
+const APPS_SCRIPT_CODE = String.raw`// SanctuaryApply v3.0 - 100% Free 24/7 Autopilot Bridge (Google Apps Script)
 // Powers: 1-Click Send + Scheduled 9:30 AM Staggered Queue + Auto 7d/14d Follow-Ups + Background Rejection Shield + 25MB Zero-Knowledge Cross-Device Sync!
 // Setup: Paste at https://script.google.com -> Save -> Deploy -> New deployment -> Web app (Execute as: Me | Who has access: Anyone)
 
-const BRIDGE_SECRET = "sanctuary-secret-2026"; // Must match Bridge Secret in SanctuaryApply Settings
+const BRIDGE_SECRET = "sanctuary-secret-2026";
+const NL = String.fromCharCode(10); // Must match Bridge Secret in SanctuaryApply Settings
 const QUEUE_PREFIX = "SANCTUARY_QUEUE::";
 const FOLLOWUP_PREFIX = "SANCTUARY_FOLLOWUP::";
 const VAULT_SUBJECT = "SANCTUARY_ZK_VAULT_v3";
@@ -1182,7 +1183,7 @@ function doPost(e) {
       if (req.cv_b64 && req.cv_name) {
         opts.attachments.push(Utilities.newBlob(Utilities.base64Decode(req.cv_b64), req.cv_mime || "application/pdf", req.cv_name));
       }
-      GmailApp.createDraft(me, QUEUE_PREFIX + sendAfter + "::" + (req.org || "Role"), "SanctuaryApply Scheduled Queue Item — fires automatically.", opts);
+      GmailApp.createDraft(me, QUEUE_PREFIX + sendAfter + "::" + (req.org || "Role"), "SanctuaryApply Scheduled Queue Item - fires automatically.", opts);
       // Ensure hourly trigger is active
       if (ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === "sanctuaryBackgroundAutopilot").length === 0) {
         ScriptApp.newTrigger("sanctuaryBackgroundAutopilot").timeBased().everyHours(1).create();
@@ -1275,7 +1276,16 @@ function runRejectionShieldAndReplyCheck() {
         }
         if (now >= new Date(meta.due_iso)) {
           const nudgeNum = (meta.count || 0) + 1;
-          const body = "Dear Hiring Team at " + meta.org + ",\n\nI hope your week is going kindly. I am writing with a brief, zero-pressure follow-up on my application for " + meta.role + ".\n\nI remain genuinely enthusiastic about contributing to " + meta.org + ". Please let me know if any additional details would be helpful.\n\nWarm regards,\n" + (meta.from_name || "Applicant") + (meta.phone ? "\n" + meta.phone : "");
+          const body = [
+            "Dear Hiring Team at " + meta.org + ",",
+            "",
+            "I hope your week is going kindly. I am writing with a brief, zero-pressure follow-up on my application for " + meta.role + ".",
+            "",
+            "I remain genuinely enthusiastic about contributing to " + meta.org + ". Please let me know if any additional details would be helpful.",
+            "",
+            "Warm regards,",
+            (meta.from_name || "Applicant") + (meta.phone ? NL + meta.phone : "")
+          ].join(NL);
           const fOpts = { name: meta.from_name || "Applicant" };
           if (meta.cc) fOpts.cc = meta.cc;
           GmailApp.sendEmail(meta.to, "Re: " + meta.subject, body, fOpts);
@@ -1296,7 +1306,7 @@ function runRejectionShieldAndReplyCheck() {
     let shieldLabel = null;
     for (const th of threads) {
       const last = th.getMessages()[th.getMessages().length - 1];
-      const combined = ((last.getSubject() || "") + "\n" + (last.getPlainBody() || "").slice(0, 1000)).toLowerCase();
+      const combined = ((last.getSubject() || "") + NL + (last.getPlainBody() || "").slice(0, 1000)).toLowerCase();
       if (REJECT_KWS.some(kw => combined.indexOf(kw) !== -1)) {
         if (!shieldLabel) shieldLabel = GmailApp.getUserLabelByName("Shielded-Archive") || GmailApp.createLabel("Shielded-Archive");
         th.addLabel(shieldLabel);
