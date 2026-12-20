@@ -1,6 +1,6 @@
 {
   "id": "/",
-  "name": "SanctuaryApply \u2014 Gentle Open-Source Career Studio",
+  "name": "SanctuaryApply v3 \u2014 Zero-Cost Autopilot Career Studio",
   "short_name": "SanctuaryApply",
   "start_url": "./",
   "scope": "./",
@@ -13,7 +13,7 @@
     "accessibility",
     "lifestyle"
   ],
-  "description": "100% free, open-source, multilingual Indian & neurodivergent-friendly career studio with zero-knowledge AES-256-GCM accounts and 3 animated pet AI companions.",
+  "description": "100% free forever open-source neurodivergent career studio with GitHub Actions 24/7 job scraping, scheduled 9:30 AM sending, auto follow-ups & zero-knowledge cross-device sync.",
   "icons": [
     {
       "src": "./icon-192.png",

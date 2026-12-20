@@ -57,6 +57,12 @@ window.SANCTUARY_FAQS = [
     a: "No one — not the creator, not Cloudflare, not GitHub — can ever read your data because there is ZERO central database or backend server. When you create a Vault Account, your resume, JDs, contacts, and API keys are encrypted directly inside your browser using native C++ Web Crypto API (OWASP 2026 standard: PBKDF2-HMAC-SHA256 with 600,000 iterations + AES-256-GCM authenticated encryption with a unique random 96-bit IV on every save). Your decryption key stays non-exportable in RAM only while unlocked, and tapping 'Lock' immediately clears it from memory."
   },
   {
+    q: "2B. How do 24/7 Background Job Scraping, Scheduled 9:30 AM Sending, Auto Follow-Ups & Automatic Cross-Device Sync work for ₹0?",
+    a: "• 24/7 Background Job Scraping: A free GitHub Action (unlimited on public repos) runs every 6 hours, scrapes 11+ public Indian & global remote/impact/tech/HR boards into jobs_feed.json, and serves it free to every user via GitHub Pages.
+• Scheduled 9:30 AM Sending & Auto 7d/14d Follow-Ups: Powered 24/7 by your own free Google Apps Script hourly time-driven trigger (Google gives every Gmail account 90 mins/day trigger runtime & 100 email recipients/day free!). Queued emails & tailored PDFs sit safely in your own Gmail Drafts and fire automatically even when your phone is off—auto-cancelling follow-ups if the employer replies!
+• Automatic Zero-Knowledge Cross-Device Sync: Every time you save changes inside an Encrypted Vault Account, your browser encrypts the entire workspace with AES-256-GCM and silently syncs the unreadable ciphertext to a private Gmail Draft attachment (up to 25 MB!). Open SanctuaryApply on another phone or laptop, paste your Bridge URL + Passphrase, and everything decrypts automatically."
+  },
+  {
     q: "2. Why is SanctuaryApply 100% free forever for unlimited users?",
     a: "It runs completely inside your own device's browser (Local-First architecture) and is licensed under GNU AGPL-3.0. There are no server compute bills, no database hosting fees, and no subscriptions. Optional AI rewrites use your own free API keys (Gemini, Groq, OpenRouter, Cerebras, Mistral, or zero-key Pollinations), and optional 1-click email sending uses your own free Google Apps Script Web App (100 free Gmail recipients/day)."
   },

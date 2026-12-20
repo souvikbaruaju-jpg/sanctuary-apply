@@ -1,0 +1,88 @@
+{
+  "updated_at": "2026-12-20 13:15 UTC (Initial Seed \u2014 Auto-updates every 6h via GitHub Actions)",
+  "count": 6,
+  "sources": [
+    "OnePurpos",
+    "DevNetJobsIndia",
+    "NGOBox",
+    "GenderJobs",
+    "ReliefWeb India",
+    "Remotive",
+    "Arbeitnow",
+    "Jobicy"
+  ],
+  "jobs": [
+    {
+      "id": "seed_1",
+      "org": "Social Impact Collective",
+      "role": "Program Manager \u2014 Gender Equity & Education",
+      "modeLocation": "Hybrid | India / Remote",
+      "deadlineLabel": "Rolling (Live Feed)",
+      "applyEmail": "",
+      "portalUrl": "https://onepurpos.in/jobs/",
+      "sector": "Social Impact & Gender",
+      "source": "OnePurpos",
+      "fullJd": "ROLE OVERVIEW\nLead gender-transformative education programs, curriculum design, teacher training, and stakeholder engagement across partner states.\n\nQUALIFICATIONS\n\u2022 3-6+ years in program management, facilitation, M&E surveys, and rights-based frameworks."
+    },
+    {
+      "id": "seed_2",
+      "org": "Global Inclusive Talent Studio",
+      "role": "Senior Talent Acquisition & People Partner",
+      "modeLocation": "Remote | India / APAC",
+      "deadlineLabel": "Active (Live Feed)",
+      "applyEmail": "",
+      "portalUrl": "https://remotive.com/",
+      "sector": "HR & Talent",
+      "source": "Remotive",
+      "fullJd": "ROLE OVERVIEW\nOwn empathetic full-cycle hiring, structured competency interviews, hiring manager coaching, employer branding, and inclusive DEI talent practices.\n\nQUALIFICATIONS\n\u2022 4+ years in Talent Acquisition, HR Business Partnering, ATS analytics, and stakeholder management."
+    },
+    {
+      "id": "seed_3",
+      "org": "Open Civic Data Lab",
+      "role": "Full-Stack Product Engineer (Python / JavaScript)",
+      "modeLocation": "100% Remote | Worldwide",
+      "deadlineLabel": "Active (Live Feed)",
+      "applyEmail": "",
+      "portalUrl": "https://www.arbeitnow.com/",
+      "sector": "Tech & Engineering",
+      "source": "Arbeitnow",
+      "fullJd": "ROLE OVERVIEW\nBuild accessible, privacy-first web applications using Python, FastAPI, modern JavaScript, and automated CI/CD workflows.\n\nQUALIFICATIONS\n\u2022 Strong software architecture, accessibility (WCAG), API design, and clear documentation."
+    },
+    {
+      "id": "seed_4",
+      "org": "Calm Health & Learning Lab",
+      "role": "Accessible UX / Product Designer",
+      "modeLocation": "Remote | Global",
+      "deadlineLabel": "Active (Live Feed)",
+      "applyEmail": "",
+      "portalUrl": "https://jobicy.com/",
+      "sector": "Product & Design",
+      "source": "Jobicy",
+      "fullJd": "ROLE OVERVIEW\nDesign calm, cognitive-accessibility-first mobile and web interfaces, user flows, design systems, and research syntheses.\n\nQUALIFICATIONS\n\u2022 Portfolio showing WCAG/COGA accessibility, Figma systems, and empathetic user research."
+    },
+    {
+      "id": "seed_5",
+      "org": "South Asia Research Initiative",
+      "role": "MERL & Policy Research Specialist",
+      "modeLocation": "Hybrid | Delhi NCR / Remote",
+      "deadlineLabel": "Active (Live Feed)",
+      "applyEmail": "",
+      "portalUrl": "https://www.devnetjobsindia.org/",
+      "sector": "Social Impact & Gender",
+      "source": "DevNetJobsIndia",
+      "fullJd": "ROLE OVERVIEW\nDesign qualitative & quantitative field surveys, evaluate adolescent & health interventions, and author crisp policy briefs.\n\nQUALIFICATIONS\n\u2022 Master's in Social Sciences, Gender Studies, Public Policy, or Economics; strong analytical writing."
+    },
+    {
+      "id": "seed_6",
+      "org": "Distributed Operations Co.",
+      "role": "Remote Strategy & Partnerships Operations Lead",
+      "modeLocation": "100% Remote | India",
+      "deadlineLabel": "Active (Live Feed)",
+      "applyEmail": "",
+      "portalUrl": "https://www.arthancareers.com/job-listing",
+      "sector": "Operations & Finance",
+      "source": "Arthan Careers",
+      "fullJd": "ROLE OVERVIEW\nCoordinate cross-functional roadmaps, donor/CSR partnerships, KPI dashboards, and smooth stakeholder communication across distributed teams."
+    }
+  ]
+}

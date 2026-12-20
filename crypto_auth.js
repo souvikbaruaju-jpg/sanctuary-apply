@@ -164,8 +164,44 @@ window.SanctuaryCrypto = (function() {
     activeSaltB64 = null;
   }
 
+  async function getEncryptedEnvelope(storeObj) {
+    if (!activeUser || activeUser === '__guest__' || !activeCryptoKey) return null;
+    const env = await encryptObject(storeObj, activeCryptoKey, activeSaltB64);
+    return { sanctuaryEncryptedVault: true, username: activeUser, envelope: env };
+  }
+
+  async function tryDecryptEnvelopeWithCurrentKey(wrappedObj) {
+    if (!activeCryptoKey || !wrappedObj || !wrappedObj.envelope) return null;
+    // Note: if salt differs on another device, unlock with passphrase; if same key/salt, decrypt directly
+    const env = wrappedObj.envelope;
+    if (env.salt !== activeSaltB64) return null;
+    const iv = b64ToBuf(env.iv);
+    const ct = b64ToBuf(env.ct);
+    const plainBuf = await window.crypto.subtle.decrypt({ name: 'AES-GCM', iv, tagLength: 128 }, activeCryptoKey, ct);
+    return JSON.parse(new TextDecoder().decode(plainBuf));
+  }
+
+  async function unlockRemoteEnvelope(wrappedObj, passphrase) {
+    if (!wrappedObj || !wrappedObj.envelope) throw new Error('No cloud vault found.');
+    const res = await decryptObject(wrappedObj.envelope, passphrase);
+    const clean = normalizeUser(wrappedObj.username || 'synced_user');
+    localStorage.setItem(VAULT_PREFIX + clean, JSON.stringify(wrappedObj.envelope));
+    const accounts = listAccounts();
+    if (!accounts.some(a => a.username === clean)) {
+      accounts.push({ username: clean, displayName: clean, createdAt: new Date().toISOString() });
+      saveAccountIndex(accounts);
+    }
+    activeUser = clean;
+    activeCryptoKey = res.key;
+    activeSaltB64 = res.saltB64;
+    return { username: clean, data: res.data };
+  }
+
   return {
     PBKDF2_ITERS,
+    getEncryptedEnvelope,
+    tryDecryptEnvelopeWithCurrentKey,
+    unlockRemoteEnvelope,
     hasWebCrypto,
     listAccounts,
     createAccount,
