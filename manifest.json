@@ -1,0 +1,43 @@
+{
+  "id": "/",
+  "name": "SanctuaryApply \u2014 Gentle Open-Source Career Studio",
+  "short_name": "SanctuaryApply",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF6F0",
+  "theme_color": "#2A5246",
+  "categories": [
+    "productivity",
+    "accessibility",
+    "lifestyle"
+  ],
+  "description": "100% free, open-source, multilingual Indian & neurodivergent-friendly career studio with zero-knowledge AES-256-GCM accounts and 3 animated pet AI companions.",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
